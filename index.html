@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Конструктор футболок</title><link rel="stylesheet" href="style.css"><script src="https://telegram.org/js/telegram-web-app.js"></script></head>
+<body><main><h1>Собери свою футболку</h1>
+<div class="preview"><img id="shirt" src="assets/shirts/white.svg"><img id="print" src="assets/prints/print-1.svg"></div>
+<label>Цвет футболки<select id="shirtChoice"><option value="white">Белая</option><option value="black">Чёрная</option><option value="gray">Серая</option><option value="red">Красная</option><option value="blue">Синяя</option><option value="green">Зелёная</option><option value="beige">Бежевая</option><option value="pink">Розовая</option><option value="yellow">Жёлтая</option><option value="brown">Коричневая</option><option value="navy">Тёмно-синяя</option></select></label>
+<label>Принт<select id="printChoice"><option value="print-1">Принт 1</option><option value="print-2">Принт 2</option><option value="print-3">Принт 3</option><option value="print-4">Принт 4</option><option value="print-5">Принт 5</option><option value="print-6">Принт 6</option></select></label>
+<label>Размер<select id="sizeChoice"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+<button id="order">Отправить заказ</button><p class="hint">Демо-версия. Для приёма заказов нужен обработчик на стороне Telegram-бота.</p></main><script src="app.js"></script></body></html>
