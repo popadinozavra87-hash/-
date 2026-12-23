@@ -1,1 +1,16 @@
-const shirt=document.querySelector('#shirt'),print=document.querySelector('#print'),shirtChoice=document.querySelector('#shirtChoice'),printChoice=document.querySelector('#printChoice'),sizeChoice=document.querySelector('#sizeChoice');shirtChoice.addEventListener('change',()=>shirt.src=`assets/shirts/${shirtChoice.value}.png`);printChoice.addEventListener('change',()=>print.src=`assets/prints/${printChoice.value}.png`);document.querySelector('#order').addEventListener('click',()=>{const order={shirt:shirtChoice.value,print:printChoice.value,size:sizeChoice.value};const tg=window.Telegram?.WebApp;if(tg){tg.sendData(JSON.stringify(order));tg.close()}else alert('Выбор: '+JSON.stringify(order)+'\\nОткрой страницу из Telegram-бота.');});if(window.Telegram?.WebApp)window.Telegram.WebApp.ready();
+const shirt=document.querySelector('#shirt');
+const print=document.querySelector('#print');
+const shirtChoice=document.querySelector('#shirtChoice');
+const printChoice=document.querySelector('#printChoice');
+const sizeChoice=document.querySelector('#sizeChoice');
+
+shirtChoice.addEventListener('change',()=>{shirt.src='assets/shirts/'+shirtChoice.value;});
+printChoice.addEventListener('change',()=>{print.src='assets/prints/'+printChoice.value;});
+
+document.querySelector('#order').addEventListener('click',()=>{
+  const order={shirt:shirtChoice.value,print:printChoice.value,size:sizeChoice.value};
+  const tg=window.Telegram?.WebApp;
+  if(tg){tg.sendData(JSON.stringify(order));tg.close();}
+  else alert('Выбрано: '+shirtChoice.options[shirtChoice.selectedIndex].text+', '+printChoice.options[printChoice.selectedIndex].text+', размер '+sizeChoice.value+'. Открой сайт через Telegram Mini App для отправки заказа.');
+});
+if(window.Telegram?.WebApp) window.Telegram.WebApp.ready();
