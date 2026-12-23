@@ -4,8 +4,8 @@ const shirtChoice=document.querySelector('#shirtChoice');
 const printChoice=document.querySelector('#printChoice');
 const sizeChoice=document.querySelector('#sizeChoice');
 
-shirtChoice.addEventListener('change',()=>{shirt.src='assets/shirts/'+shirtChoice.value;});
-printChoice.addEventListener('change',()=>{print.src='assets/prints/'+printChoice.value;});
+shirtChoice.addEventListener('change',()=>{shirt.src='./assets/shirts/'+encodeURIComponent(shirtChoice.value);});
+printChoice.addEventListener('change',()=>{print.src='./assets/prints/'+encodeURIComponent(printChoice.value);});
 
 document.querySelector('#order').addEventListener('click',()=>{
   const order={shirt:shirtChoice.value,print:printChoice.value,size:sizeChoice.value};
