@@ -5,7 +5,7 @@ const printChoice=document.querySelector('#printChoice');
 const sizeChoice=document.querySelector('#sizeChoice');
 
 shirtChoice.addEventListener('change',()=>{shirt.src='./assets/shirts/'+encodeURIComponent(shirtChoice.value);});
-printChoice.addEventListener('change',()=>{print.src='./assets/prints/'+encodeURIComponent(printChoice.value);});
+printChoice.addEventListener('change',()=>{const src='./assets/prints/'+encodeURIComponent(printChoice.value);print.src=src;document.querySelector('#chestIcon').style.backgroundImage='url("'+src+'")';});
 
 document.querySelector('#order').addEventListener('click',()=>{
   const order={shirt:shirtChoice.value,print:printChoice.value,size:sizeChoice.value};
